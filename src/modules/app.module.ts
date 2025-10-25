@@ -1,0 +1,7 @@
+import { Module } from '@nestjs/common';
+import { StreamingModule } from './streaming/streaming.module'
+
+@Module({
+    imports: [StreamingModule],
+})
+export class ApplicationModule { }

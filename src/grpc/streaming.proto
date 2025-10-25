@@ -1,0 +1,53 @@
+syntax = "proto3";
+
+package streaming;
+
+// Service definition
+service StreamingService {
+  rpc CreateRoom (CreateRoomRequest) returns (CreateRoomResponse);
+  rpc GenerateToken (GenerateTokenRequest) returns (GenerateTokenResponse);
+  rpc EndRoom (EndRoomRequest) returns (EndRoomResponse);
+  rpc GetActiveRooms (GetActiveRoomsRequest) returns (GetActiveRoomsResponse);
+}
+
+// --- Messages ---
+
+message CreateRoomRequest {
+  string roomName = 1;
+  uint32 maxParticipants = 2;
+}
+
+message CreateRoomResponse {
+  string roomSid = 1;
+  string roomName = 2;
+}
+
+message GenerateTokenRequest {
+  string userId = 1;
+  string roomName = 2;
+}
+
+message GenerateTokenResponse {
+  string token = 1;
+  string roomUrl = 2;
+}
+
+message EndRoomRequest {
+  string roomName = 1;
+}
+
+message EndRoomResponse {
+  bool success = 1;
+}
+
+message GetActiveRoomsRequest {}
+
+message RoomInfo {
+  string roomSid = 1;
+  string name = 2;
+  uint32 participants = 3;
+}
+
+message GetActiveRoomsResponse {
+  repeated RoomInfo rooms = 1;
+}
